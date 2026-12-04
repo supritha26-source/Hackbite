@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Lost &amp; Found - UI Mockup</title>
+<style>
+  :root {
+    --primary: #6B4423;
+    --primary-dark: #4E2F17;
+    --lost: #C2410C;
+    --found: #4D7C4F;
+    --bg: #FFFFFF;
+    --card: #FBF8F4;
+    --text: #2B1D14;
+    --muted: #8A7968;
+    --border: #E7DED4;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); min-height: 100vh; color: var(--text); font-size: 16px; line-height: 1.6; }
+
+  /* Navbar: light, thin divider, teal used only for the active link */
+  nav { background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border); }
+  .logo { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 1.4rem; letter-spacing: -0.01em; }
+  nav .links button { background: none; border: none; color: var(--muted); font: inherit; cursor: pointer; padding: 10px 12px; min-height: 44px; }
+  nav .links button.active, nav .links button:hover { color: var(--primary); }
+
+  main { max-width: 1000px; margin: 0 auto; padding: 48px 24px 72px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Large serif headings, like the portfolio reference */
+  h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 2.6rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
+  h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 1.5rem; margin: 40px 0 16px; }
+  .sub { color: var(--muted); margin-bottom: 28px; }
+
+  /* Buttons */
+  .btn { display: inline-block; border: 1px solid var(--primary); border-radius: 999px; padding: 12px 24px; min-height: 44px; font: inherit; font-weight: 500; cursor: pointer; color: #fff; background: var(--primary); text-decoration: none; }
+  .btn:hover { opacity: 0.9; }
+  .btn.lost { background: var(--lost); border-color: var(--lost); }
+  .btn.found { background: var(--found); border-color: var(--found); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+  /* Hero: plain, big headline, two outlined choices */
+  .hero { padding: 40px 0 16px; text-align: left; }
+  .hero h1 { font-size: 3.4rem; }
+  .hero p { color: var(--muted); font-size: 1.1rem; margin: 12px 0 32px; }
+  .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .choice { border-radius: var(--radius); padding: 28px 24px; color: var(--text); cursor: pointer; border: 1px solid var(--border); background: var(--card); font: inherit; text-align: left; border-top: 4px solid; }
+  .choice.lost { border-top-color: var(--lost); }
+  .choice.found { border-top-color: var(--found); }
+  .choice:hover { border-color: var(--text); }
+  .choice strong { display: block; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 1.4rem; margin-bottom: 6px; }
+  .choice span { color: var(--muted); font-size: .95rem; }
+
+  /* Search: underline style */
+  .search { width: 100%; padding: 14px 0; border: none; border-bottom: 1px solid var(--text); border-radius: 0; font: inherit; font-size: 1.05rem; margin: 28px 0; min-height: 44px; background: transparent; outline: none; }
+
+  /* Cards: no shadows, thin border, status shown with a small coloured dot */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .card { background: var(--card); border-radius: var(--radius); padding: 18px 0; cursor: pointer; border-top: 1px solid var(--border); }
+  .card:hover h3 { text-decoration: underline; }
+  .badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; letter-spacing: .03em; }
+  .badge.lost { background: var(--lost); }
+  .badge.found { background: var(--found); }
+  .card h3 { margin: 10px 0 6px; font-size: 1.05rem; }
+  .meta { color: var(--muted); font-size: .9rem; }
+
+  /* Forms */
+  .form-card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.06); max-width: 620px; }
+  .form-card h2 { margin-top: 0; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field input, .field select, .field textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; min-height: 44px; background: var(--card); color: var(--text); }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .hint { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  .error { color: #DC2626; font-size: .85rem; margin-top: 4px; }
+
+  /* Browse layout */
+  .browse { display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
+  .filters { background: var(--card); border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); height: fit-content; }
+  .filters label { display: block; font-size: .9rem; font-weight: 600; margin: 12px 0 6px; }
+  .filters select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); font: inherit; min-height: 44px; }
+  .empty { text-align: center; color: var(--muted); padding: 40px; background: var(--card); border-radius: var(--radius); }
+
+  /* Details */
+  .details { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,.06); max-width: 680px; }
+  .details h1 { margin: 12px 0 16px; }
+  .details dl { display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; margin: 20px 0; }
+  .details dt { color: var(--muted); font-weight: 600; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; padding: 12px 20px; border-radius: 10px; display: none; }
+  .toast.show { display: block; }
+
+  /* ---- Scattered floating tiles + marquee headline (from the Alex Arden reference) ---- */
+  .stage { position: relative; height: 340px; overflow: hidden; margin: 0 -24px; }
+  .float { position: absolute; width: 96px; height: 70px; border-radius: 4px; cursor: pointer; color: #fff; font-size: .72rem; font-weight: 600; display: flex; align-items: flex-end; padding: 6px; box-shadow: 0 6px 14px -8px rgba(15,23,42,.4); animation: drift 14s ease-in-out infinite alternate; }
+  .float.lost { background: var(--lost); }
+  .float.found { background: var(--found); }
+  .float:hover { z-index: 2; transform: scale(1.12) rotate(-2deg); }
+  @keyframes drift {
+    from { transform: translate(0,0) rotate(var(--r, 0deg)); }
+    to   { transform: translate(var(--dx, 12px), var(--dy, -14px)) rotate(var(--r, 0deg)); }
+  }
+  .marquee { overflow: hidden; white-space: nowrap; margin: 8px 0 4px; }
+  .marquee span { display: inline-block; font-family: Georgia, 'Times New Roman', serif; font-size: 3.6rem; letter-spacing: -0.02em; animation: slide 22s linear infinite; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---- Home: buttons, revolving item orbit, info panel ---- */
+  .actions-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .orbit { position: relative; height: 360px; margin: 16px -24px 0; }
+  .orbit .float { position: absolute; left: 0; top: 0; width: 110px; height: 80px; animation: none; overflow: hidden; line-height: 1.3; padding: 8px; cursor: pointer; will-change: transform; }
+  .hero-title { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 3.2rem; text-align: center; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .hero-title span { display: block; font-family: Inter, system-ui, sans-serif; font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+  .orbit .ring { position: absolute; left: 6%; right: 6%; top: 8%; bottom: 8%; border: 1px dashed var(--border); border-radius: 50%; pointer-events: none; }
+  .orbit .marquee.bg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0; opacity: .08; pointer-events: none; }
+  .orbit .marquee.bg span { font-size: 7rem; color: var(--text); animation-duration: 40s; }
+  .orbit .float { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; width: 150px; height: 88px; padding: 10px 12px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-left: 4px solid; border-radius: 8px; box-shadow: 0 16px 28px -16px rgba(0,0,0,.7); font-size: 1rem; }
+  .orbit .float.lost { border-left-color: var(--lost); }
+  .orbit .float.found { border-left-color: var(--found); }
+  .orbit .float small { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .orbit .float b { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 1.05rem; line-height: 1.25; }
+  .info { max-width: 560px; margin: 16px auto 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; min-height: 120px; color: var(--muted); }
+  .info h3 { color: var(--text); }
+  .info p { color: var(--text); }
+
+  /* ---- Motion: subtle 3D tilt + rise-in, inspired by the reference site ---- */
+  body { perspective: 1200px; }
+  .screen.active > * { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .screen.active > *:nth-child(2) { animation-delay: .08s; }
+  .screen.active > *:nth-child(3) { animation-delay: .16s; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px) rotateX(8deg); }
+    to   { opacity: 1; transform: translateY(0) rotateX(0); }
+  }
+  .card, .choice, .btn {
+    transition: transform .45s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .45s;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .card:hover, .choice:hover {
+    transform: perspective(900px) rotateX(5deg) rotateY(-7deg) translateY(-6px);
+    box-shadow: 0 18px 30px -18px rgba(15,23,42,.35);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .card:nth-child(even):hover { transform: perspective(900px) rotateX(5deg) rotateY(7deg) translateY(-6px); }
+  @media (prefers-reduced-motion: reduce) {
+    .screen.active > *, .card, .choice, .btn, .float, .marquee span { animation: none !important; transition: none !important; transform: none !important; }
+  }
+
+  @media (max-width: 700px) {
+    .browse { grid-template-columns: 1fr; }
+    .choice-row { grid-template-columns: 1fr; }
+    .details dl { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Campus Lost &amp; Found</div>
+  <div class="links">
+    <button data-go="home" class="active">Home</button>
+    <button data-go="browse">Browse</button>
+    <button data-go="report-lost">Report</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <section class="screen active" id="home">
+    <div class="hero">
+      <h1 class="hero-title">Lost &amp; Found<span>Campus items, reunited</span></h1>
+      <div class="actions-row">
+        <button class="btn" data-go="browse">Search</button>
+        <button class="btn lost" data-go="report-lost">Lost</button>
+        <button class="btn found" data-go="report-found">Found</button>
+      </div>
+      <div class="orbit" id="orbit">
+        <div class="ring"></div>
+        <div class="marquee bg"><span>LOST · FOUND · REUNITE · LOST · FOUND · REUNITE · LOST · FOUND · REUNITE · </span></div>
+      </div>
+      <div class="info" id="info">Tap an item to see its details.</div>
+    </div>
+
+    <input class="search" placeholder="Search items by name or description...">
+
+    <h2>Recently reported</h2>
+    <div class="grid" id="home-grid"></div>
+  </section>
+
+  <!-- BROWSE -->
+  <section class="screen" id="browse">
+    <h1>Browse items</h1>
+    <p class="sub">Search and filter everything reported on campus.</p>
+    <input class="search" id="search-input" placeholder="Search by name or description...">
+    <div class="browse">
+      <aside class="filters">
+        <label for="f-type">Type</label>
+        <select id="f-type">
+          <option value="all">All</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+        </select>
+        <label for="f-cat">Category</label>
+        <select id="f-cat">
+          <option value="all">All categories</option>
+          <option>Electronics</option>
+          <option>Books</option>
+          <option>ID/Cards</option>
+          <option>Clothing</option>
+          <option>Keys</option>
+          <option>Other</option>
+        </select>
+        <label for="f-loc">Location</label>
+        <select id="f-loc">
+          <option value="all">All locations</option>
+          <option>Library</option>
+          <option>Canteen</option>
+          <option>Main Block</option>
+          <option>Sports Ground</option>
+        </select>
+        <button class="btn ghost" id="reset" style="margin-top:16px;width:100%">Reset filters</button>
+      </aside>
+      <div>
+        <div class="grid" id="browse-grid"></div>
+        <div class="empty" id="browse-empty" style="display:none">
+          No items match. Try different filters.<br><br>
+          <button class="btn ghost" id="reset2">Reset filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT LOST -->
+  <section class="screen" id="report-lost">
+    <h1>Report a lost item</h1>
+    <p class="sub">Give as much detail as you can so the finder can recognise it.</p>
+    <div class="form-card">
+      <form data-type="lost" data-next="browse">
+        <div class="field">
+          <label for="l-name">Item name</label>
+          <input id="l-name" placeholder="e.g. Blue Nike backpack" required>
+          <div class="error" hidden>Please enter an item name.</div>
+        </div>
+        <div class="field">
+          <label for="l-cat">Category</label>
+          <select id="l-cat"><option>Electronics</option><option>Books</option><option>ID/Cards</option><option>Clothing</option><option>Keys</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="l-desc">Description</label>
+          <textarea id="l-desc" placeholder="e.g. Blue Nike backpack with a red keychain and a torn zip"></textarea>
+          <div class="hint">Mention colour, brand, and any unique marks.</div>
+        </div>
+        <div class="field">
+          <label for="l-loc">Where did you lose it?</label>
+          <select id="l-loc"><option>Library</option><option>Canteen</option><option>Main Block</option><option>Sports Ground</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="l-date">Date lost</label>
+          <input type="date" id="l-date">
+        </div>
+        <div class="field">
+          <label for="l-contact">Your contact (email or phone)</label>
+          <input id="l-contact" placeholder="e.g. you@college.edu">
+        </div>
+        <button class="btn lost" type="submit">Submit lost item</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- REPORT FOUND -->
+  <section class="screen" id="report-found">
+    <h1>Report a found item</h1>
+    <p class="sub">Thanks for helping! Describe it without revealing identifying details to strangers.</p>
+    <div class="form-card">
+      <form data-type="found" data-next="browse">
+        <div class="field">
+          <label for="f-name">Item name</label>
+          <input id="f-name" placeholder="e.g. Scientific calculator" required>
+          <div class="error" hidden>Please enter an item name.</div>
+        </div>
+        <div class="field">
+          <label for="f-cat2">Category</label>
+          <select id="f-cat2"><option>Electronics</option><option>Books</option><option>ID/Cards</option><option>Clothing</option><option>Keys</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="f-desc">Description</label>
+          <textarea id="f-desc" placeholder="e.g. Black calculator found on a bench near the canteen"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-loc2">Where did you find it?</label>
+          <select id="f-loc2"><option>Library</option><option>Canteen</option><option>Main Block</option><option>Sports Ground</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="f-date">Date found</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="field">
+          <label for="f-contact">Your contact (email or phone)</label>
+          <input id="f-contact" placeholder="e.g. you@college.edu">
+        </div>
+        <button class="btn found" type="submit">Submit found item</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="screen" id="details">
+    <a href="#" class="btn ghost" data-go="browse">&larr; Back to results</a>
+    <div class="details" style="margin-top:16px">
+      <span class="badge" id="d-badge"></span>
+      <h1 id="d-name"></h1>
+      <dl>
+        <dt>Category</dt><dd id="d-cat"></dd>
+        <dt>Description</dt><dd id="d-desc"></dd>
+        <dt>Location</dt><dd id="d-loc"></dd>
+        <dt>Date</dt><dd id="d-date"></dd>
+        <dt>Contact</dt><dd id="d-contact"></dd>
+      </dl>
+      <div class="actions">
+        <button class="btn" id="d-action"></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Sample data (matches what Member 4 should prepare)
+  const items = [
+    { id: 1, type: 'lost',  name: 'Blue Nike backpack', category: 'Clothing', description: 'Blue backpack with a red keychain and a torn zip.', location: 'Library', date: '2026-12-01', contact: 'riya@college.edu' },
+    { id: 2, type: 'found', name: 'Scientific calculator', category: 'Electronics', description: 'Black Casio calculator on a bench near the canteen.', location: 'Canteen', date: '2026-12-02', contact: 'arjun@college.edu' },
+    { id: 3, type: 'lost',  name: 'Student ID card', category: 'ID/Cards', description: 'ID card in a clear plastic sleeve.', location: 'Main Block', date: '2026-12-02', contact: '9876543210' },
+    { id: 4, type: 'found', name: 'Silver house key', category: 'Keys', description: 'Single key with a small blue tag.', location: 'Sports Ground', date: '2026-12-03', contact: 'meera@college.edu' },
+    { id: 5, type: 'lost',  name: 'Data Structures notebook', category: 'Books', description: 'Spiral notebook with a green cover, name on the first page.', location: 'Library', date: '2026-12-03', contact: 'kiran@college.edu' },
+    { id: 6, type: 'found', name: 'Wireless earbuds case', category: 'Electronics', description: 'White charging case, no earbuds inside.', location: 'Canteen', date: '2026-12-04', contact: 'sneha@college.edu' },
+  ];
+
+  const show = (id) => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+    document.querySelectorAll('nav .links button').forEach(b => b.classList.toggle('active', b.dataset.go === id));
+    window.scrollTo(0, 0);
+  };
+
+  const card = (item) => `
+    <div class="card" data-id="${item.id}">
+      <span class="badge ${item.type}">${item.type === 'lost' ? 'LOST' : 'FOUND'}</span>
+      <h3>${item.name}</h3>
+      <div class="meta">${item.location} &middot; ${item.date}</div>
+      <p class="meta" style="margin-top:6px">${item.description}</p>
+    </div>`;
+
+  const renderHome = () => {
+    document.getElementById('home-grid').innerHTML = items.slice(-6).reverse().map(card).join('');
+  };
+
+  const renderBrowse = () => {
+    const q = document.getElementById('search-input').value.toLowerCase();
+    const type = document.getElementById('f-type').value;
+    const cat = document.getElementById('f-cat').value;
+    const loc = document.getElementById('f-loc').value;
+    const result = items.filter(i =>
+      (type === 'all' || i.type === type) &&
+      (cat === 'all' || i.category === cat) &&
+      (loc === 'all' || i.location === loc) &&
+      (i.name.toLowerCase().includes(q) || i.description.toLowerCase().includes(q))
+    );
+    document.getElementById('browse-grid').innerHTML = result.map(card).join('');
+    document.getElementById('browse-empty').style.display = result.length ? 'none' : 'block';
+  };
+
+  const openDetails = (id) => {
+    const i = items.find(x => x.id == id);
+    const badge = document.getElementById('d-badge');
+    badge.textContent = i.type === 'lost' ? 'LOST' : 'FOUND';
+    badge.className = 'badge ' + i.type;
+    document.getElementById('d-name').textContent = i.name;
+    document.getElementById('d-cat').textContent = i.category;
+    document.getElementById('d-desc').textContent = i.description;
+    document.getElementById('d-loc').textContent = i.location;
+    document.getElementById('d-date').textContent = i.date;
+    document.getElementById('d-contact').textContent = i.contact;
+    const action = document.getElementById('d-action');
+    action.textContent = i.type === 'lost' ? 'I found this' : 'This is mine';
+    action.className = 'btn ' + (i.type === 'lost' ? 'found' : 'lost');
+    show('details');
+  };
+
+  const toast = (msg) => {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  };
+
+  // Navigation
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); show(go.dataset.go); if (go.dataset.go === 'browse') renderBrowse(); }
+    const f = e.target.closest('.float');
+    if (f) { showInfo(f.dataset.id); return; }
+    const c = e.target.closest('.card');
+    if (c) openDetails(c.dataset.id);
+  });
+
+  // Browse filters
+  ['search-input', 'f-type', 'f-cat', 'f-loc'].forEach(id =>
+    document.getElementById(id).addEventListener('input', renderBrowse));
+  const resetFilters = () => {
+    document.getElementById('search-input').value = '';
+    document.getElementById('f-type').value = 'all';
+    document.getElementById('f-cat').value = 'all';
+    document.getElementById('f-loc').value = 'all';
+    renderBrowse();
+  };
+  document.getElementById('reset').onclick = resetFilters;
+  document.getElementById('reset2').onclick = resetFilters;
+
+  // Report forms: validate name, then confirm and go to Browse
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const nameInput = form.querySelector('input[required], input[id$="-name"]');
+      const err = nameInput.parentElement.querySelector('.error');
+      if (!nameInput.value.trim()) {
+        err.hidden = false;
+        nameInput.focus();
+        return;
+      }
+      err.hidden = true;
+      toast('Thanks! Your item has been reported.');
+      form.reset();
+      show('browse');
+      renderBrowse();
+    });
+  });
+
+  // Scattered floating tiles on the home page; clicking one opens its item
+  const renderStage = () => {
+    const stage = document.getElementById('stage');
+    stage.innerHTML = items.map((i, n) => {
+      const x = (n * 137) % 88, y = (n * 61) % 76, r = ((n * 17) % 14) - 7;
+      return `<div class="float ${i.type}" data-id="${i.id}"
+        style="left:${x}%;top:${y}%;--r:${r}deg;--dx:${(n % 2 ? 14 : -10)}px;--dy:${(n % 3 ? -12 : 10)}px;animation-delay:${-n * 1.7}s">${i.name}</div>`;
+    }).join('');
+  };
+
+  // Revolving item orbit: tiles circle the centre, front ones larger and brighter
+  const renderOrbit = () => {
+    const orbit = document.getElementById('orbit');
+    orbit.querySelectorAll('.float').forEach(el => el.remove());
+    orbit.insertAdjacentHTML('beforeend', items.map(i =>
+      `<div class="float ${i.type}" data-id="${i.id}"><small>${i.type === 'lost' ? 'Lost' : 'Found'} · ${i.category}</small><b>${i.name}</b></div>`
+    ).join(''));
+    const els = [...orbit.querySelectorAll('.float')];
+    const place = (t) => {
+      const w = orbit.clientWidth, h = orbit.clientHeight, n = els.length;
+      els.forEach((el, k) => {
+        const a = t * 0.4 + k * (2 * Math.PI / n);
+        const x = w / 2 + Math.cos(a) * w * 0.38;
+        const y = h / 2 + Math.sin(a) * h * 0.34;
+        const d = (Math.sin(a) + 1) / 2; // 0 = back of orbit, 1 = front
+        el.style.transform = `translate(${x - 75}px, ${y - 44}px) scale(${0.7 + 0.35 * d})`;
+        el.style.opacity = 0.45 + 0.55 * d;
+        el.style.zIndex = Math.round(d * 10);
+      });
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      place(0);
+    } else {
+      const start = performance.now();
+      const loop = now => { place((now - start) / 1000); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+  };
+
+  // Info panel shown when an orbiting item is clicked
+  const showInfo = (id) => {
+    const i = items.find(x => x.id == id);
+    const box = document.getElementById('info'); box.style.borderTop = `4px solid ${i.type === 'lost' ? 'var(--lost)' : 'var(--found)'}`; box.innerHTML = `
+      <span class="badge ${i.type}">${i.type === 'lost' ? 'LOST' : 'FOUND'}</span>
+      <h3 style="font-family:Georgia,serif;font-weight:400;font-size:1.5rem;margin:10px 0 6px">${i.name}</h3>
+      <p style="color:var(--muted)">${i.category} &middot; ${i.location} &middot; ${i.date}</p>
+      <p style="margin:10px 0">${i.description}</p>
+      <p style="color:var(--muted)">Contact: ${i.contact}</p>
+      <button class="btn" style="margin-top:12px" onclick="openDetails(${i.id})">Open full details</button>`;
+  };
+
+  renderOrbit();
+  renderHome();
+  renderBrowse();
+</script>
+</body>
+</html>
