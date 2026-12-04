@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Campus<span>Find</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#items">Browse Items</a>
+            <a href="#report">Report Item</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Lost Something on Campus?</h1>
+
+        <p>
+            Don't worry! Find your belongings or help
+            someone find theirs.
+        </p>
+
+        <div class="hero-buttons">
+            <button onclick="showLostForm()">
+                Report Lost Item
+            </button>
+
+            <button onclick="showFoundForm()">
+                Report Found Item
+            </button>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="items">
+        <h2>Find Your Lost Item</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by item name or location..."
+        >
+
+        <button onclick="showItems()">Search</button>
+
+        <div id="itemsContainer"></div>
+    </section>
+
+    <!-- Forms and dynamic content -->
+    <main id="content"></main>
+
+    <footer>
+        <p>CampusFind © 2026 | Reuniting students with their belongings ❤️</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
