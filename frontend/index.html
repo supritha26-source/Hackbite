@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +49,7 @@
                 id="searchInput"
                 placeholder="Search by item name or location..."
             >
-            <button class="btn" onclick="showItems()">Search</button>
+            <button class="btn" onclick="searchItems()">Search</button>
         </div>
 
         <div class="filters">
@@ -57,9 +58,11 @@
                 <option value="lost">Lost</option>
                 <option value="found">Found</option>
             </select>
+
             <select id="filterCategory">
                 <option value="all">All categories</option>
             </select>
+
             <select id="filterLocation">
                 <option value="all">All locations</option>
             </select>
@@ -75,7 +78,6 @@
         <p>CampusFind © 2026 · Reuniting students with their belongings</p>
     </footer>
 
-    <script src="data.js"></script>
     <script src="script.js"></script>
 
 </body>
