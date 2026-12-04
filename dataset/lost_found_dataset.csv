@@ -1,0 +1,11 @@
+item_id,item_name,category,status,location,date
+LF001,Water Bottle,Accessories,Lost,Library,2026-12-04
+LF002,Black Wallet,Personal Items,Found,Canteen,2026-12-04
+LF003,Notebook,Stationery,Lost,Classroom,2026-12-04
+LF004,Earphones,Electronics,Found,Computer Lab,2026-12-04
+LF005,College ID Card,Documents,Lost,Parking Area,2026-12-04
+LF006,Calculator,Electronics,Found,Classroom,2026-12-04
+LF007,Black Umbrella,Accessories,Lost,Main Entrance,2026-12-04
+LF008,Blue Backpack,Accessories,Found,Library,2026-12-04
+LF009,Mobile Charger,Electronics,Lost,Canteen,2026-12-04
+LF010,Watch,Accessories,Found,Auditorium,2026-12-04
