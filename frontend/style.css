@@ -1,0 +1,144 @@
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f7ff;
+    color: #202544;
+}
+
+/* Navigation */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #171b3e;
+    color: white;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a99aff;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #a99aff;
+}
+
+/* Hero section */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #202653, #5545a8);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons button {
+    padding: 14px 25px;
+    margin: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #a99aff;
+    color: #171b3e;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero-buttons button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* Search section */
+.search-section {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.search-section h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+#searchInput {
+    width: 350px;
+    max-width: 75%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+.search-section > button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #5545a8;
+    color: white;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background: #171b3e;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+/* Mobile view */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    #searchInput {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+}
